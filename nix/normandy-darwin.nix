@@ -40,4 +40,29 @@
       system = "x86_64-linux";
     }
   ];
+
+  homebrew.casks = [
+    "zotero"
+    "windows-app"
+    "viscosity"
+    "raycast"
+    "quicklook-json"
+    "qlstephen"
+    "qlmarkdown"
+    "qlcolorcode"
+    "orbstack"
+    "orcaslicer"
+    "obsidian"
+    "kicad"
+    "macwhisper"
+    "key-codes"
+    "iina"
+    "gnucash"
+    "ghostty"
+    "firefox"
+    "discord"
+    "diffusionbee"
+    "dash"
+    "anki"
+  ];
 }

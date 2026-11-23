@@ -196,8 +196,12 @@
       };
   in {
     darwinConfigurations = let
-      # Shared macOS system; hostModules add per-machine settings.
-      mkDarwin = hostModules:
+      # Shared macOS system. homeModule is the user's Home Manager config;
+      # hostModules add per-machine nix-darwin settings.
+      mkDarwin = {
+        homeModule,
+        hostModules ? [],
+      }:
         nix-darwin.lib.darwinSystem {
           system = "aarch64-darwin";
           pkgs = pkgs "aarch64-darwin";
@@ -212,17 +216,21 @@
                 home-manager.extraSpecialArgs = specialArgs;
                 home-manager.sharedModules = [inputs.pi-nix.homeModules.default];
                 home-manager.users.spott = {
-                  imports = [
-                    ./normandy.nix
-                  ];
+                  imports = [homeModule];
                 };
               }
             ]
             ++ hostModules;
         };
     in {
-      "Normandy" = mkDarwin [./normandy-darwin.nix];
-      "Spott-Laptop" = mkDarwin [];
+      "Normandy" = mkDarwin {
+        homeModule = ./normandy.nix;
+        hostModules = [./normandy-darwin.nix];
+      };
+      "Spott-Laptop" = mkDarwin {
+        homeModule = ./spott-laptop.nix;
+        hostModules = [./spott-laptop-darwin.nix];
+      };
     };
     homeConfigurations = {
       "spott@Normandy.local" = home-manager.lib.homeManagerConfiguration {

@@ -173,33 +173,8 @@
 
   # Homebrew:
   homebrew.enable = true;
-  homebrew.casks = [
-    "zotero"
-    "windows-app"
-    "viscosity"
-    "raycast"
-    "quicklook-json"
-    "qlstephen"
-    "qlmarkdown"
-    "qlcolorcode"
-    "orbstack"
-    "orcaslicer"
-    "obsidian"
-    "kicad"
-    "macwhisper"
-    "key-codes"
-    "iina"
-    "gnucash"
-    "ghostty"
-    "firefox"
-    "discord"
-    "diffusionbee"
-    "dash"
-    "anki"
-  ];
+  # Casks are per machine: see normandy-darwin.nix / spott-laptop-darwin.nix.
   homebrew.taps = [
     #"1password/tap"
-    "homebrew/bundle"
-    "homebrew/services"
   ];
 }
