@@ -12,7 +12,6 @@
     "ghostty"
     "dash"
     "firefox"
-    "quicklook-json"
     "qlmarkdown"
   ];
 }
