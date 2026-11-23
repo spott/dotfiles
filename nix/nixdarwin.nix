@@ -1,21 +1,7 @@
 {pkgs,lib,...}: {
-  imports = [
-    ./sandbox/darwin.nix
-  ];
+  # Shared by every Mac. Normandy-only settings (home network, sandbox users)
+  # live in ./normandy-darwin.nix.
 
-  # Sandbox user configuration
-  sandbox = {
-    enable = true;
-    primaryUser = "spott";
-    users = [
-      {
-        name = "ai";
-        # Add your SSH public key from 1Password here:
-        # sshPublicKey = "ssh-ed25519 AAAA...";
-        sshPublicKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEeWZXJFqGzNZhGbODh6ucaqimqE8AKYowtQ2kpzAnAh";
-      }
-    ];
-  };
   # Nix configuration ------------------------------------------------------------------------------
   users = {
     # nix-darwin only writes UserShell (via dscl) for users listed in knownUsers;
@@ -64,15 +50,6 @@
   # VM itself can't start -- nixbuild.net has no `kvm`, so this is the only way out.
   nix.linux-builder.enable = false;
 
-
-
-  environment.etc."resolver/sc.spott.us" = {
-    text = ''
-      nameserver 10.42.10.2
-    '';
-    #mode = "0644";
-  };
-
   nix-rosetta-builder = {
     cores = 6;
     memory = "8GiB";
@@ -109,16 +86,6 @@
   };
 
   nix.buildMachines = [
-    {
-      hostName = "10.42.0.107";
-      supportedFeatures = ["kvm"];
-      maxJobs = 10;
-      protocol = "ssh-ng";
-      speedFactor = 2;
-      sshUser = "spott";
-      sshKey = "/Users/spott/.ssh/spott.sc.spott.us.pub";
-      system = "x86_64-linux";
-    }
     {
       hostName = "eu.nixbuild.net";
       system = "x86_64-linux";

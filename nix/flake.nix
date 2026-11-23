@@ -195,27 +195,34 @@
         config = {allowUnfree = true;};
       };
   in {
-    darwinConfigurations = {
-      "Normandy" = nix-darwin.lib.darwinSystem {
-        system = "aarch64-darwin";
-        pkgs = pkgs "aarch64-darwin";
-        modules = [
-          nix-rosetta-builder.darwinModules.default
-          ./nixdarwin.nix
-          home-manager.darwinModules.home-manager
-          {
-            home-manager.useGlobalPkgs = true;
-            home-manager.useUserPackages = true;
-            home-manager.extraSpecialArgs = specialArgs;
-            home-manager.sharedModules = [inputs.pi-nix.homeModules.default];
-            home-manager.users.spott = {
-              imports = [
-                ./normandy.nix
-              ];
-            };
-          }
-        ];
-      };
+    darwinConfigurations = let
+      # Shared macOS system; hostModules add per-machine settings.
+      mkDarwin = hostModules:
+        nix-darwin.lib.darwinSystem {
+          system = "aarch64-darwin";
+          pkgs = pkgs "aarch64-darwin";
+          modules =
+            [
+              nix-rosetta-builder.darwinModules.default
+              ./nixdarwin.nix
+              home-manager.darwinModules.home-manager
+              {
+                home-manager.useGlobalPkgs = true;
+                home-manager.useUserPackages = true;
+                home-manager.extraSpecialArgs = specialArgs;
+                home-manager.sharedModules = [inputs.pi-nix.homeModules.default];
+                home-manager.users.spott = {
+                  imports = [
+                    ./normandy.nix
+                  ];
+                };
+              }
+            ]
+            ++ hostModules;
+        };
+    in {
+      "Normandy" = mkDarwin [./normandy-darwin.nix];
+      "Spott-Laptop" = mkDarwin [];
     };
     homeConfigurations = {
       "spott@Normandy.local" = home-manager.lib.homeManagerConfiguration {
@@ -223,6 +230,15 @@
         modules = [
           inputs.pi-nix.homeModules.default
           ./normandy.nix
+        ];
+        extraSpecialArgs = specialArgs;
+      };
+      
+      "spott@Spott-Laptop.local" = home-manager.lib.homeManagerConfiguration {
+        pkgs = pkgs "aarch64-darwin";
+        modules = [
+          inputs.pi-nix.homeModules.default
+          ./spott-laptop.nix
         ];
         extraSpecialArgs = specialArgs;
       };
