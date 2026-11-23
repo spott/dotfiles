@@ -116,7 +116,13 @@ in {
     # AI
     codecompanion-nvim
     supermaven-nvim
-    copilot-lua
+    # Upstream re-pointed the v3.0.1 tag, so nixpkgs' pinned source hash no
+    # longer matches GitHub's tarball. Drop once nixpkgs catches up.
+    (copilot-lua.overrideAttrs (old: {
+      src = old.src.overrideAttrs {
+        outputHash = "sha256-m9iGKGmqQp+S+ebn/r0C1hAGRfiPs4pNcMHRkGuNeQ0=";
+      };
+    }))
 
     # (pkgs.vimUtils.buildVimPlugin
     #   {
