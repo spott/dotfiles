@@ -45,6 +45,15 @@ This drops narration, not findings. A discovered issue is never omitted under th
 it goes in the rule 6 block, made self-contained like everything else. What gets dropped
 is play-by-play about state I never knew existed and don't need to act on.
 
+When referencing a PR, issue, or bug report by number, add a footnote with a one-sentence
+summary of it, so I can tell which one it is without looking it up.
+
+- Bad: "Fixed by nixpkgs#341207."
+- Good: "Fixed by nixpkgs#341207.[^1]" … "[^1]: nixpkgs#341207 — `pi-coding-agent` failed
+  to build on darwin because its postInstall hook assumed GNU `sed`."
+
+If you haven't read the PR or bug, say so in the footnote rather than guessing at a summary.
+
 ## 4. Number multi-step work
 
 More than one step gets a numbered list, one bounded action per step. Include the steps
