@@ -37,7 +37,7 @@
     };
 
     "lm.emodephotonix.com" = {
-      HostName = "lm.emodephotonix.com";
+      HostName = "license-manager.taile4e893.ts.net"; # tailscale only; public :22 is firewalled
       IdentityFile = ["~/.ssh/lm-server.pub"];
       IdentitiesOnly = true;
       User = "emode";
