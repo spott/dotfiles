@@ -40,3 +40,6 @@ vault = "homelab"
 
 [[ssh-keys]]
 vault = "EMode"
+
+[[ssh-keys]]
+vault = "Eric <> Andrew"
