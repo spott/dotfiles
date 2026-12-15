@@ -17,6 +17,7 @@
     ./nix/bat.nix
     ./nix/tmux.nix
     ./nix/ssh.nix
+    ./nix/menubar-stats.nix
     ./nvim
 
     ./1Password

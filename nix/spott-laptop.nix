@@ -17,6 +17,7 @@
     ./nix/bat.nix
     ./nix/tmux.nix
     ./nix/ssh.nix
+    ./nix/menubar-stats.nix
     ./nvim
 
     ./1Password
@@ -31,5 +32,7 @@
   home.username = "spott";
   home.homeDirectory = "/Users/spott";
   home.stateVersion = "24.11";
+
+  dotfiles.menubarStats.enable = true;
   programs.home-manager.enable = true;
 }
