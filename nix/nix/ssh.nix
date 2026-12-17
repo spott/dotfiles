@@ -43,6 +43,14 @@
       User = "emode";
     };
 
+    "wp" = {
+      HostName = "website.taile4e893.ts.net"; # tailscale only; public :22 is firewalled
+      HostKeyAlias = "emodephotonix.com";
+      IdentityFile = ["~/.ssh/lm-server.pub"];
+      IdentitiesOnly = true;
+      User = "root";
+    };
+
     "github.com" = {
       User = "git";
       ControlMaster = "no";
