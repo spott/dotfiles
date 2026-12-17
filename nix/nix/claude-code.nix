@@ -33,6 +33,14 @@ in {
         model = "opus";
         # follow the terminal's light/dark background
         theme = "auto";
+        # When a plan usage limit is hit, wait for the reset and continue the
+        # task (interactive sessions only; up to three times in a row, and
+        # only while the session stays open). This is already the default;
+        # it is stated here because settings.json is a read-only Nix link,
+        # so toggling it in /config would not stick.
+        autoContinueAtUsageLimit = true;
+        # auto-compact against a 1M-token window instead of the model's default
+        autoCompactWindow = 1000000;
         statusLine = {
           type = "command";
           # the script is installed into configDir below; configDir is not
@@ -60,7 +68,7 @@ in {
       };
 
       commands = {
-        "create-pr" = ./claude-code/commands/create-pr.md;
+        "create-pr-personal" = ./claude-code/commands/create-pr-personal.md;
         "plan" = ./claude-code/commands/plan.md;
         "research" = ./claude-code/commands/research.md;
       };
