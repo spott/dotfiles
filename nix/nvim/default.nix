@@ -117,12 +117,19 @@ in {
     codecompanion-nvim
     supermaven-nvim
     # Upstream re-pointed the v3.0.1 tag, so nixpkgs' pinned source hash no
-    # longer matches GitHub's tarball. Drop once nixpkgs catches up.
-    (copilot-lua.overrideAttrs (old: {
-      src = old.src.overrideAttrs {
-        outputHash = "sha256-m9iGKGmqQp+S+ebn/r0C1hAGRfiPs4pNcMHRkGuNeQ0=";
-      };
-    }))
+    # longer matches GitHub's tarball. Only 3.0.1 is affected: consumers that
+    # make our nixpkgs follow a newer one (iac's orchard image gets 3.1.17)
+    # must keep nixpkgs' own hash. Drop once nixpkgs is past 3.0.1 everywhere.
+    (
+      if copilot-lua.version == "3.0.1"
+      then
+        copilot-lua.overrideAttrs (old: {
+          src = old.src.overrideAttrs {
+            outputHash = "sha256-m9iGKGmqQp+S+ebn/r0C1hAGRfiPs4pNcMHRkGuNeQ0=";
+          };
+        })
+      else copilot-lua
+    )
 
     # (pkgs.vimUtils.buildVimPlugin
     #   {
