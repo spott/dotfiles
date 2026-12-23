@@ -59,6 +59,7 @@
     "iina"
     "gnucash"
     "ghostty"
+    "herdr-app"
     "firefox"
     "discord"
     "diffusionbee"
